@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新思想期末专项200题刷题系统（马工程教材版）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1 class="brand-title">《习近平新时代中国特色社会主义思想概论》期末刷题题库</h1>
+        <p class="brand-sub">马工程重点教材全覆盖 · 200道细碎记忆单选题 · 即选即判 · 实时解析</p>
+      </div>
+      <div class="stats-bar" aria-label="答题统计">
+        <div class="stat-item">
+          <span class="stat-label">已答</span>
+          <strong class="stat-val" id="statAnswered">0 / 200</strong>
+        </div>
+        <div class="stat-item stat-correct">
+          <span class="stat-label">答对</span>
+          <strong class="stat-val" id="statCorrect">0</strong>
+        </div>
+        <div class="stat-item stat-wrong">
+          <span class="stat-label">答错</span>
+          <strong class="stat-val" id="statWrong">0</strong>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">正确率</span>
+          <strong class="stat-val" id="statRate">--%</strong>
+        </div>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <section class="controls-wrap">
+    <div class="controls-inner">
+      <div class="filter-tabs" id="statusTabs" role="tablist">
+        <button class="tab-btn active" data-filter="all" type="button">全部 <span class="tab-count" id="cntAll">200</span></button>
+        <button class="tab-btn" data-filter="unanswered" type="button">未做 <span class="tab-count" id="cntUnanswered">200</span></button>
+        <button class="tab-btn tab-wrong-btn" data-filter="wrong" type="button">错题本 <span class="tab-count" id="cntWrong">0</span></button>
+        <button class="tab-btn" data-filter="correct" type="button">已答对 <span class="tab-count" id="cntCorrect">0</span></button>
+        <button class="tab-btn" data-filter="starred" type="button">收藏 <span class="tab-count" id="cntStarred">0</span></button>
+      </div>
+
+      <div class="controls-row">
+        <div class="select-group">
+          <label for="chapterSelect" class="sr-only">按教材章节筛选</label>
+          <select id="chapterSelect" class="ctrl-select">
+            <option value="ALL">全部章节（导论—第十七章，共200题）</option>
+          </select>
+
+          <input
+            type="search"
+            id="searchInput"
+            class="ctrl-search"
+            placeholder="搜关键词（如：2035、三中全会、总目标…）"
+          />
+        </div>
+
+        <div class="action-group">
+          <div class="seg-switch" role="group" aria-label="视图模式">
+            <button type="button" class="seg-btn active" id="modeSingleBtn">逐题刷题</button>
+            <button type="button" class="seg-btn" id="modeListBtn">整卷列表</button>
+          </div>
+
+          <button type="button" class="ctrl-btn" id="toggleReciteBtn" title="开启后直接展开所有题目的答案与解析">
+            背题模式：关
+          </button>
+          <button type="button" class="ctrl-btn" id="toggleShuffleBtn" title="打乱当前题目顺序进行随机抽测">
+            乱序：关
+          </button>
+          <label class="auto-next-label" title="答对后停留0.7秒自动切到下一题（答错仍停留在当前页看解析）">
+            <input type="checkbox" id="autoNextChk" />
+            <span>答对自动下一题</span>
+          </label>
+          <button type="button" class="ctrl-btn ctrl-btn-danger" id="resetBtn">清空记录</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-layout">
+    <section class="quiz-stage" id="quizStage" aria-live="polite">
+      <!-- 题目卡片由 app.js 渲染 -->
+    </section>
+
+    <aside class="sheet-panel" aria-label="答题卡导航">
+      <div class="sheet-header">
+        <h2 class="sheet-title">答题卡导航</h2>
+        <span class="sheet-sub" id="sheetCountText">共 200 题</span>
+      </div>
+      <div class="sheet-legend">
+        <span class="legend-item"><i class="dot dot-empty"></i>未做</span>
+        <span class="legend-item"><i class="dot dot-ok"></i>答对</span>
+        <span class="legend-item"><i class="dot dot-err"></i>答错</span>
+      </div>
+      <div class="sheet-grid" id="sheetGrid">
+        <!-- 1-200 题号按钮 -->
+      </div>
+      <div class="shortcut-box">
+        <div class="shortcut-title">键盘快捷键（逐题模式）</div>
+        <div class="shortcut-line"><kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> 或 <kbd>1</kbd>–<kbd>4</kbd> 选择选项</div>
+        <div class="shortcut-line"><kbd>←</kbd> 上一题　<kbd>→</kbd> / <kbd>Enter</kbd> 下一题</div>
+        <div class="shortcut-line"><kbd>R</kbd> 重做本题　<kbd>S</kbd> 收藏本题</div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop hidden" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card">
+      <h3 class="modal-title" id="resetModalTitle">确认清空刷题记录？</h3>
+      <p class="modal-desc">你可以选择只清空已作答进度（保留错题本与收藏），或全部重置。</p>
+      <div class="modal-actions">
+        <button type="button" class="ctrl-btn" id="cancelResetBtn">取消</button>
+        <button type="button" class="ctrl-btn" id="clearAnswersOnlyBtn">仅重做题目（保留错题本/收藏）</button>
+        <button type="button" class="ctrl-btn ctrl-btn-danger" id="clearAllBtn">全部清空</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
